@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>Split Shop · Buck</title>
+<style>/* STYLES */</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#c6f577" d="M4 16h36l-4 19q-.5 3-4 3H12q-3.5 0-4-3Z"/><path d="m13 18 7-12m11 12L24 6M15 24l1 7m6-7v7m7-7-1 7"/></svg>Buck <span>Split Shop</span></div>
+  <button id="about">How it works</button>
+</header>
+<main>
+  <div class="intro">
+    <div><h1>Is a second stop worth it?</h1>
+    <p>Enter the pack sizes and shelf prices at two shops. See your cheapest list after travel.</p></div>
+    <div class="files"><button id="open">Open list</button><input type="file" id="file" aria-label="Open a saved Buck JSON list" accept="application/json,.json" hidden><button class="dark" id="save">Save list</button></div>
+  </div>
+  <p id="notice" role="status"></p>
+  <button id="jump" class="dark" hidden>View list</button>
+  <noscript>Open this file in a browser with JavaScript enabled to plan your shop.</noscript>
+  <div class="columns">
+    <div>
+      <section class="edit">
+        <div class="top"><h2>Your basket</h2><button class="link" id="reset">Start fresh</button></div>
+        <div class="stores">
+          <label><span class="tag">A</span> First shop<input id="shopA" maxlength="24" placeholder="Shop A" autocomplete="off"></label>
+          <label><span class="tag b">B</span> Second shop<input id="shopB" maxlength="24" placeholder="Shop B" autocomplete="off"></label>
+          <label>Extra trip ($)<input inputmode="decimal" id="fee" maxlength="10" autocomplete="off"></label>
+        </div>
+        <div class="hint" id="sample">Example prices in AUD. Replace them with yours or start fresh.</div>
+        <div class="labels grid" aria-hidden="true"><span>Item</span><span>Need</span><span>Unit</span><span>A pack</span><span>A price</span><span>B pack</span><span>B price</span></div>
+        <div id="rows"></div>
+        <div class="top add"><button id="add">+ Add item</button><button class="link" id="example">Load example</button></div>
+      </section>
+      <p class="help">Use the same unit across a row. For a 6 × 250 mL pack, enter 1500 mL and the total price. Extra trip is what the second stop would cost you in fuel, fares or time.</p>
+    </div>
+    <div class="right">
+      <section class="summary" aria-labelledby="heading" tabindex="-1">
+        <h2 id="heading">Your best shop</h2>
+        <div id="verdict" role="status" aria-atomic="true"></div>
+        <div id="options"></div>
+      </section>
+      <section id="shopping" class="list">
+        <div class="top"><h2>Shopping list</h2><button class="link" id="print">Print / PDF</button></div>
+        <div id="groups"></div>
+      </section>
+      <button class="link" id="trial">First shop free · Get a household licence</button>
+    </div>
+  </div>
+</main>
+<footer><span>Made by sabre-coder · Runs offline · No tracking</span><button class="link" id="licence">Use &amp; licence</button></footer>
+<dialog id="info" aria-labelledby="what">
+  <h2 id="what">How it works</h2>
+  <p>Choose two shops and enter how much you need for each item. Each pack size and price must be greater than zero. Use whole numbers for individual items.</p>
+  <p>For each row, Buck checks every useful mix of whole packs. If two options cost the same it prefers less excess. It compares the combined basket plus one extra trip against the cheaper single shop. A tie keeps you at one shop.</p>
+  <p>Both shops must have every item. Prices apply per pack, with no limits or basket discounts. The first trip has the same cost either way. Check stock and offers yourself.</p>
+  <p>Save list downloads a file of your prices and quantities. Checklist ticks last until you edit the basket. Buck sends nothing over the internet. Closing or refreshing without saving loses your edits.</p>
+  <button class="dark close">Done</button>
+</dialog>
+<dialog id="terms" aria-labelledby="termsheading">
+  <h2 id="termsheading">Using Split Shop</h2>
+  <!-- LICENCE -->
+  <button class="dark close">Done</button>
+</dialog>
+<dialog id="replace" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">Replace this list?</h2><p>Save a copy first if you want to keep your current entries.</p>
+  <div class="files"><button class="close">Keep this list</button><button class="dark" id="yes">Replace list</button></div>
+</dialog>
+<script>
+/* ENGINE */
+/* APP */
+</script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>Split Shop · Buck</title>
+<style>* {box-sizing:border-box}
+:root {--ink:#153a2c;--muted:#50675c;--green:#12513a;--line:#d9e2d6;--lime:#d3fa8c;--sand:#f5f7ef;--paper:#fff}
+body {margin:0;background:var(--sand);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+[hidden] {display:none!important}
+main,header,footer {width:min(1260px,93%);margin:auto}
+header,footer,.intro,.top,.files,.brand,.group h3,.total {display:flex;align-items:center;justify-content:space-between;gap:.7rem}
+header {padding:22px 0;border-bottom:1px solid var(--line)}
+.brand {justify-content:flex-start;font-size:1.55rem;font-weight:850;letter-spacing:-.05em;gap:9px}
+.brand svg {width:39px;height:39px}
+.brand span {font-size:1rem;font-weight:600;letter-spacing:-.025em;padding-left:12px;margin-left:4px;border-left:1px solid #afc2b6}
+button,input,select {color:var(--ink);font:inherit;background:var(--paper);border:1px solid #bdcfc1}
+button {border-radius:28px;min-height:44px;padding:.55rem 1rem;font-size:.9rem;cursor:pointer;font-weight:650}
+button:hover {border-color:var(--green);background:#effae3}
+button:disabled {opacity:.65;cursor:default}
+:focus-visible {outline:3px solid #117751;outline-offset:2px}
+button.dark {background:var(--green);border-color:var(--green);color:#fff}
+button.dark:hover {background:#0e3a2b}
+button.link,button.remove {border:0;background:none;padding:0 .25rem;min-width:40px;color:var(--green)}
+button.link:hover {text-decoration:underline}
+button.remove {font-size:1.4rem;font-weight:500;color:var(--muted);min-width:28px;border-radius:9px}
+button.remove:hover {color:#912f23;background:#fce6dd}
+.intro {margin:38px 0 29px;align-items:flex-end}
+h1,h2,h3,p {margin:0}
+h1,h2,h3 {line-height:1.16;letter-spacing:-.04em}
+h1 {font-size:clamp(2.2rem,4vw,3.45rem);font-weight:760;letter-spacing:-.057em}
+h2 {font-size:1.4rem}
+h3 {font-size:1.24rem}
+.intro p,.help,footer,#notice:not(:empty) {margin-top:.6rem;color:var(--muted)}
+.files {justify-content:flex-start;flex-shrink:0}
+#notice:not(:empty) {background:#edfad9;border:1px solid #c3dd8c;border-radius:1rem;padding:14px 20px;margin-bottom:1rem;color:var(--green)}
+.columns {display:grid;grid-template-columns:minmax(0,2.15fr) minmax(320px,1fr);gap:24px;align-items:start}
+section,dialog {border:1px solid var(--line);border-radius:22px;background:var(--paper);padding:22px 24px;box-shadow:0 4px 8px #183e251f}
+.stores {display:grid;grid-template-columns:1fr 1fr .72fr;align-items:end;gap:16px;margin:16px 0 20px}
+.stores label,.labels,.row label span {font-size:.84rem;font-weight:650;line-height:1.4}
+.tag {display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;background:#d4f5c7;color:#0e4b31;width:22px;height:22px;border-radius:7px;margin-right:4px}
+.tag.b {background:#fce7c1;color:#654212}
+input,select {width:100%;height:45px;padding:0 10px;border-radius:9px;min-width:0}
+.stores input {margin-top:7px;font-size:1rem;font-weight:500}
+input[aria-invalid="true"] {border-color:#b74535;background:#fffbf6}
+.hint {font-size:.89rem;color:#385d37;background:#eff8e3;padding:10px 14px;border-radius:10px;margin:4px 0 18px}
+.grid {display:grid;grid-template-columns:minmax(0,1.68fr) repeat(2,minmax(0,.85fr)) repeat(4,minmax(0,1fr)) 28px;gap:8px;align-items:end}
+.grid label {min-width:0}
+.labels {margin:25px 0 4px;padding:0 0 0 1px;color:var(--muted);font-size:.8rem}
+.row {padding:8px 0}
+.row input,.row select {padding:0 6px}
+.row span {display:none}
+.row .sizeA input[aria-invalid=false],.row .priceA input[aria-invalid=false] {background:#f2faf2}
+.row .sizeB input[aria-invalid=false],.row .priceB input[aria-invalid=false] {background:#fffbf1}
+.add {border-top:1px solid var(--line);margin-top:12px;padding-top:16px}
+#add {background:var(--lime);border-color:#b9e66c;padding:0 1.25rem}
+#add:hover {background:#beee61}
+.help {font-size:.9rem;line-height:1.6;margin:16px 5px}
+.summary {background:var(--green);border-color:var(--green);color:#fff;overflow-wrap:anywhere;padding:25px 27px}
+.summary h2 {color:var(--lime);font-size:.8rem;letter-spacing:.11em;font-weight:750;text-transform:uppercase}
+#verdict h3 {font-weight:600;letter-spacing:-.025em;margin:16px 0 0}
+#verdict strong {font-weight:720;letter-spacing:-.06em;font-size:clamp(2.1rem,4vw,3.25rem);line-height:1.22;display:inline-block;max-width:100%}
+#verdict p {margin:8px 0 0;font-size:.96rem;line-height:1.5;color:#edf8e9}
+#options:not(:empty) {border-top:1px solid #ffffff40;margin-top:20px;padding-top:12px}
+.total {font-size:.875rem;line-height:1.4;margin-top:6px;align-items:baseline}
+.total span:last-child,.group h3 span:last-child {text-align:right}
+.list {margin-top:18px;padding:15px 24px 20px}
+#trial {width:100%;margin-top:8px;font-size:.86rem;text-decoration:underline;text-underline-offset:3px}
+#jump {display:none}
+.list .top {margin-bottom:12px;flex-wrap:wrap}
+.group {border-top:1px solid var(--line);padding-top:15px;margin-top:9px;overflow-wrap:anywhere}
+.group h3 {font-size:1rem;letter-spacing:-.016em;margin-bottom:8px;font-weight:750}
+.group label {display:grid;grid-template-columns:20px 1fr auto;align-items:start;gap:10px;cursor:pointer;padding:7px 0;font-size:.945rem;font-weight:520}
+.group label span:last-child {max-width:9em;text-align:right;font-size:.9rem}
+.group input {accent-color:var(--green);margin:2px 0;width:19px;height:19px}
+.group input:checked ~ span {text-decoration:line-through;color:var(--muted)}
+small {display:block;font-size:.8rem;color:var(--muted);font-weight:400;line-height:1.35;margin-top:2px}
+#groups .help {margin:10px 0 0;font-size:.83rem}
+footer {font-size:.87rem;border-top:1px solid var(--line);margin:35px auto 0;padding:16px 0 36px}
+dialog {max-width:min(530px,94vw);max-height:84vh;color:var(--ink);padding:28px}
+dialog p,dialog .files {margin:1rem 0;color:var(--muted)}
+dialog::backdrop {background:#07221678}
+code {display:block;border-radius:10px;margin:.3rem 0 1.1rem;padding:.8rem;background:var(--sand);font-size:.88rem;overflow-wrap:anywhere;user-select:all}
+@media (max-width:1160px) {
+ .columns {grid-template-columns:minmax(0,1fr) 320px;gap:15px}
+ .summary,.list,.edit {padding:18px}
+ .labels {display:none}
+ .row {grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px;border-top:1px solid var(--line);padding:15px 0}
+ .row span {display:block;color:var(--muted);margin-bottom:5px}
+ .row .name {grid-column:span 2}
+ .row .unit {padding-right:34px}
+ .row .remove {grid-area:1/4;justify-self:end}
+ .row .unit {grid-area:1/4}
+ .add {margin-top:0}
+}
+@media (max-width:895px) {
+ main,header,footer {width:min(730px,94%)}
+ .intro {margin:25px 0 20px;display:block}
+ .files {margin-top:16px}
+ .columns {display:flex;flex-direction:column;gap:4px}
+ .columns>div {width:100%}
+ .right {display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+ .right section {flex:1;min-width:0}
+ .list {margin-top:0}
+ #jump:not([hidden]) {display:block;width:100%;margin-bottom:14px;overflow-wrap:anywhere}
+}
+@media (max-width:640px) {
+ .brand {font-size:1.3rem;gap:6px}
+ .brand span {border:0;padding:0;font-size:.89rem;font-weight:550;letter-spacing:-.045em}
+ .brand svg {width:30px}
+ header {padding:10px 0}
+ header button,button.link {font-size:.84rem;padding-inline:8px}
+ .intro p {font-size:.94rem}
+ h1 {font-size:2.15rem}
+ h2 {font-size:1.25rem}
+ .edit {padding:10px 13px 16px}
+ .stores {margin:9px 0 16px;gap:10px}
+ .stores label,.row label span {font-size:.77rem}
+ .stores label:last-child {line-height:1.23}
+ .stores input {padding:0 5px}
+ .tag {width:17px;height:17px}
+ .row .unit {padding-right:0}
+ .row {grid-template-columns:repeat(8,minmax(0,1fr));gap:9px 6px}
+ .row label {grid-column:span 2}
+ .row .name {grid-column:span 3}
+ .row .unit {grid-area:1/6/2/8}
+ .row .remove {grid-area:1/8;justify-self:stretch}
+ .right {display:block}
+ .list {margin-top:14px}
+ footer {align-items:flex-start;flex-direction:column;gap:0}
+ footer button.link {padding-left:0}
+}
+@media (max-width:400px) {
+ .stores {grid-template-columns:1fr 1fr}
+ .stores label:last-child {grid-column:1/-1;display:flex;align-items:center;gap:10px}
+ .stores #fee {max-width:105px;margin:0}
+ .row input,.row select {padding:0 3px;font-size:1rem}
+ .brand span {display:none}
+ .add {gap:0}
+ #add {padding:0 12px}
+}
+@page {margin:14mm}
+@media print {
+ body {background:white;font-size:11pt}
+ header,main,footer {width:100%}
+ header {padding:0 0 6pt}
+ button,#jump:not([hidden]),footer,.intro,#notice,.columns>div:first-child,dialog {display:none!important}
+ .columns,.right {display:block}
+ section,.list {padding:12px 0;border:0;box-shadow:none;margin:0}
+ .summary,.summary h2,#verdict p {color:black;background:white}
+ #options:not(:empty) {border-color:#bbb}
+ .group label,.group h3,.summary {break-inside:avoid}
+ .group h3 {break-after:avoid}
+ .group input:checked ~ span {text-decoration:none}
+ .list .top {margin:4px 0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path fill="#c6f577" d="M4 16h36l-4 19q-.5 3-4 3H12q-3.5 0-4-3Z"/><path d="m13 18 7-12m11 12L24 6M15 24l1 7m6-7v7m7-7-1 7"/></svg>Buck <span>Split Shop</span></div>
+  <button id="about">How it works</button>
+</header>
+<main>
+  <div class="intro">
+    <div><h1>Is a second stop worth it?</h1>
+    <p>Enter the pack sizes and shelf prices at two shops. See your cheapest list after travel.</p></div>
+    <div class="files"><button id="open">Open list</button><input type="file" id="file" aria-label="Open a saved Buck JSON list" accept="application/json,.json" hidden><button class="dark" id="save">Save list</button></div>
+  </div>
+  <p id="notice" role="status"></p>
+  <button id="jump" class="dark" hidden>View list</button>
+  <noscript>Open this file in a browser with JavaScript enabled to plan your shop.</noscript>
+  <div class="columns">
+    <div>
+      <section class="edit">
+        <div class="top"><h2>Your basket</h2><button class="link" id="reset">Start fresh</button></div>
+        <div class="stores">
+          <label><span class="tag">A</span> First shop<input id="shopA" maxlength="24" placeholder="Shop A" autocomplete="off"></label>
+          <label><span class="tag b">B</span> Second shop<input id="shopB" maxlength="24" placeholder="Shop B" autocomplete="off"></label>
+          <label>Extra trip ($)<input inputmode="decimal" id="fee" maxlength="10" autocomplete="off"></label>
+        </div>
+        <div class="hint" id="sample">Example prices in AUD. Replace them with yours or start fresh.</div>
+        <div class="labels grid" aria-hidden="true"><span>Item</span><span>Need</span><span>Unit</span><span>A pack</span><span>A price</span><span>B pack</span><span>B price</span></div>
+        <div id="rows"></div>
+        <div class="top add"><button id="add">+ Add item</button><button class="link" id="example">Load example</button></div>
+      </section>
+      <p class="help">Use the same unit across a row. For a 6 × 250 mL pack, enter 1500 mL and the total price. Extra trip is what the second stop would cost you in fuel, fares or time.</p>
+    </div>
+    <div class="right">
+      <section class="summary" aria-labelledby="heading" tabindex="-1">
+        <h2 id="heading">Your best shop</h2>
+        <div id="verdict" role="status" aria-atomic="true"></div>
+        <div id="options"></div>
+      </section>
+      <section id="shopping" class="list">
+        <div class="top"><h2>Shopping list</h2><button class="link" id="print">Print / PDF</button></div>
+        <div id="groups"></div>
+      </section>
+      <button class="link" id="trial">First shop free · Get a household licence</button>
+    </div>
+  </div>
+</main>
+<footer><span>Made by sabre-coder · Runs offline · No tracking</span><button class="link" id="licence">Use &amp; licence</button></footer>
+<dialog id="info" aria-labelledby="what">
+  <h2 id="what">How it works</h2>
+  <p>Choose two shops and enter how much you need for each item. Each pack size and price must be greater than zero. Use whole numbers for individual items.</p>
+  <p>For each row, Buck checks every useful mix of whole packs. If two options cost the same it prefers less excess. It compares the combined basket plus one extra trip against the cheaper single shop. A tie keeps you at one shop.</p>
+  <p>Both shops must have every item. Prices apply per pack, with no limits or basket discounts. The first trip has the same cost either way. Check stock and offers yourself.</p>
+  <p>Save list downloads a file of your prices and quantities. Checklist ticks last until you edit the basket. Buck sends nothing over the internet. Closing or refreshing without saving loses your edits.</p>
+  <button class="dark close">Done</button>
+</dialog>
+<dialog id="terms" aria-labelledby="termsheading">
+  <h2 id="termsheading">Using Split Shop</h2>
+  <p>Try version 1 for one real shopping trip for free, including saving and printing. For ongoing use, one payment covers your household on all your devices. It’s an honour system. The software never contacts a server to check your licence.</p>
+<p>Pay once using either option below. Your wallet may charge a network fee. Only use the named network and check the full address before sending. Transfers can’t be undone.</p>
+<strong>4,200 sats · Bitcoin mainnet</strong><br>0.00004200 BTC
+<code dir="ltr">bc1qgrl4xqvdu03hwacv02jtky4cp6yls0fq05mywx</code>
+<strong>0.0014 ETH · Ethereum mainnet</strong>
+<code dir="ltr">0xb67072a78A7a59B9cD2d50605595d1Da4332b65F</code>
+<p>Keep your transaction record as your receipt. There’s no key to wait for. No subscriptions or additional downloads. Paid use covers version 1 for one household, including private modifications. Please share the original project link instead of reselling or redistributing the app.</p>
+<p>For help, use Issues at github.com/sabre-coder/buck-split-shop. Never post your wallet information or shopping list. Your statutory rights are unaffected.</p>
+
+  <button class="dark close">Done</button>
+</dialog>
+<dialog id="replace" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">Replace this list?</h2><p>Save a copy first if you want to keep your current entries.</p>
+  <div class="files"><button class="close">Keep this list</button><button class="dark" id="yes">Replace list</button></div>
+</dialog>
+<script>
+"use strict";
+// Prices are cents. Compare whole packs, never rounded unit prices.
+const limit = 60;
+const units = ["g", "kg", "mL", "L", "each"];
+
+function decimal(value, places, zeroAllowed = false) {
+  const raw = String(value).trim();
+  if (raw.length > 13 || !/^(?:\d+\.?\d*|\.\d+)$/.test(raw)) return null;
+  const [whole, fraction = ""] = raw.split(".");
+  if (fraction.length > places || (!places && raw.includes("."))) return null;
+  const number = Number(whole + fraction.padEnd(places, "0"));
+  if (number > 100000 * 10 ** places || (!zeroAllowed && number === 0)) return null;
+  return number;
+}
+
+// The least expensive plan for a product, preferring less excess, then fewer
+// shops and fewer packs. Identical offers resolve to the first shop.
+function product(row) {
+  const places = row.unit === "each" ? 0 : 3;
+  const name = typeof row.name === "string" ? row.name.trim() : "";
+  const fields = { name: name && name.length <= 48 ? name : null,
+    unit: units.includes(row.unit) ? row.unit : null, need: decimal(row.need, places),
+    sizeA: decimal(row.sizeA, places), priceA: decimal(row.priceA, 2),
+    sizeB: decimal(row.sizeB, places), priceB: decimal(row.priceB, 2) };
+  const invalid = Object.keys(fields).filter(key => fields[key] === null);
+  if (invalid.length) return { invalid };
+  const { need, sizeA, priceA, sizeB, priceB } = fields;
+  const countA = Math.ceil(need / sizeA), countB = Math.ceil(need / sizeB);
+  if (Math.max(countA, countB) > 10000) return { invalid: ["need"], tooMany: true };
+  const option = (a, b) => ({
+    a, b, cost: a * priceA + b * priceB,
+    extra: (a * sizeA + b * sizeB - need) / (10 ** places),
+  });
+  const onlyA = option(countA, 0), onlyB = option(0, countB);
+  let both = onlyA;
+  // Higher B counts with the same A cannot reduce cost.
+  for (let a = 0; a < countA; a++) {
+    const next = option(a, Math.ceil((need - a * sizeA) / sizeB));
+    const compare = next.cost - both.cost || next.extra - both.extra ||
+      Number(!!(next.a && next.b)) - Number(!!(both.a && both.b)) ||
+      (next.a + next.b) - (both.a + both.b);
+    if (compare < 0) both = next;
+  }
+  return { name, unit: row.unit, sizeA: Number(row.sizeA), sizeB: Number(row.sizeB),
+    priceA, priceB, onlyA, onlyB, both };
+}
+
+function plan(items, fee) {
+  const trip = decimal(fee, 2, true);
+  if (!Array.isArray(items) || items.length === 0 || items.length > limit)
+    return { error: "Use between 1 and " + limit + " items." };
+  const rows = items.map(product);
+  if (trip === null || rows.some(r => r.invalid)) return { errors: rows.map(r => r.invalid || []),
+    tripError: trip === null, tooMany: rows.some(r => r.tooMany) };
+  const sum = key => rows.reduce((n, r) => n + r[key].cost, 0);
+  const a = sum("onlyA"), b = sum("onlyB"), best = sum("both");
+  const single = Math.min(a, b), threshold = single - best;
+  // When the shops tie, keep the one-stop option. Never charge travel for
+  // a basket that doesn't use both shops.
+  const choice = threshold > trip ? "both" : a <= b ? "onlyA" : "onlyB";
+  const lines = rows.map(row => ({ ...row, chosen: row[choice] }));
+  return { a, b, best, trip, threshold, single, choice, lines,
+    cost: choice === "both" ? best + trip : single,
+    saving: Math.max(0, threshold - trip) };
+}
+
+"use strict";
+const byId = id => document.getElementById(id);
+const node = (tag, text, css) => {
+  const n = document.createElement(tag);
+  if (text !== undefined) n.textContent = text;
+  if (css) n.className = css;
+  return n;
+};
+const money = cents => "$" + (cents / 100).toLocaleString("en-AU", {
+  minimumFractionDigits: 2, maximumFractionDigits: 2
+});
+const qty = (size, unit) => size + (unit === "each" ? " items" : " " + unit);
+const blank = () => ({name:"", need:"", unit:"g", sizeA:"", priceA:"", sizeB:"", priceB:""});
+const sampleList = {shopA:"Market", shopB:"Grocer", fee:"1.50", items:[
+  {name:"Rolled oats", need:"1300", unit:"g", sizeA:"750", priceA:"3.80", sizeB:"550", priceB:"3.10"},
+  {name:"Coffee", need:"1", unit:"kg", sizeA:"0.4", priceA:"11.80", sizeB:"0.5", priceB:"12.90"},
+  {name:"Tomatoes", need:"1200", unit:"g", sizeA:"400", priceA:"1.20", sizeB:"500", priceB:"2.30"},
+  {name:"Eggs", need:"12", unit:"each", sizeA:"12", priceA:"5.80", sizeB:"6", priceB:"3.50"}
+]};
+const captions = {name:"Item", need:"Need", unit:"Unit", sizeA:"A pack", priceA:"A price",
+  sizeB:"B pack", priceB:"B price"};
+const rowBox = byId("rows");
+const notice = text => { byId("notice").textContent = text; };
+let dirty = false;
+
+function createRow(item) {
+  const row = node("div",undefined,"grid row");
+  for (const [key, caption] of Object.entries(captions)) {
+    const label = node("label",undefined,key);
+    label.append(node("span",caption));
+    const field = node(key === "unit" ? "select" : "input");
+    if (key === "unit") {
+      for (const unit of units) field.add(new Option(unit,unit));
+    } else {
+      field.maxLength = key === "name" ? 48 : 13;
+      field.autocomplete = "off";
+      if (key !== "name") field.inputMode = "decimal";
+    }
+    field.value = item[key];
+    field.name = key;
+    label.append(field);
+    row.append(label);
+  }
+  const remove = node("button","×","remove");
+  remove.onclick = () => {
+    const focus = row.nextElementSibling || row.previousElementSibling;
+    row.remove();
+    if (!rowBox.children.length) createRow(blank());
+    changed();
+    (focus || rowBox.firstElementChild).querySelector("input").focus();
+  };
+  row.append(remove);
+  rowBox.append(row);
+  return row;
+}
+
+function data() {
+  const items = Array.from(rowBox.children, row => Object.fromEntries(
+    Array.from(row.querySelectorAll("[name]"), f => [f.name, f.value])));
+  return {format:"split-shop/1", shopA:byId("shopA").value, shopB:byId("shopB").value,
+    fee:byId("fee").value, items};
+}
+
+function render() {
+  const state = data();
+  const result = plan(state.items, state.fee);
+  const A = state.shopA.trim() || "Shop A", B = state.shopB.trim() || "Shop B";
+  byId("add").disabled = state.items.length >= limit;
+  byId("add").textContent = byId("add").disabled ? "60 item limit" : "+ Add item";
+  byId("fee").setAttribute("aria-invalid",String(!!result.tripError));
+  Array.from(rowBox.children).forEach((row, i) => {
+    row.querySelector("button").setAttribute("aria-label","Remove item " + (i+1));
+    for (const field of row.querySelectorAll("[name]")) {
+      field.setAttribute("aria-label",captions[field.name] + ", row " + (i+1));
+      field.setAttribute("aria-invalid",String(result.errors?.[i].includes(field.name) || false));
+      if (field.name === "need" || field.name.startsWith("size")) {
+        field.inputMode = state.items[i].unit === "each" ? "numeric" : "decimal";
+      }
+    }
+  });
+  const verdict = byId("verdict"), options = byId("options"), groups = byId("groups");
+  verdict.replaceChildren();
+  options.replaceChildren();
+  groups.replaceChildren();
+  byId("shopping").hidden = !result.lines;
+  byId("jump").hidden = !result.lines;
+  if (!result.lines) {
+    const line = result.errors?.findIndex(row => row.length);
+    const hint = result.error || (result.tripError ? "Enter the extra trip cost in dollars, or 0." :
+      result.tooMany ? "Reduce the quantities to at most 10,000 packs per item at either shop." :
+      "Complete row " + (line+1) + ". Add an item name, positive pack sizes and prices. Use whole items, up to 3 decimals for sizes and 2 for prices.");
+    verdict.append(node("h3","Check your basket"),node("p",hint));
+    return;
+  }
+  const split = result.choice === "both";
+  const singleName = result.choice === "onlyA" ? A : B;
+  const title = split ? "Visit both shops" : "Just " + singleName;
+  byId("jump").textContent = "See your list · " + money(result.cost) + " ↓";
+  const reason = split ? "Save " + money(result.saving) + " after travel compared with the cheaper one-stop shop." :
+    result.threshold ? "A second trip only saves money if it costs less than " + money(result.threshold) + "." :
+    result.a === result.b ? "Either shop costs the same. One stop is enough." :
+    "A second stop won’t lower your bill, even with free travel.";
+  verdict.append(node("h3",title),node("strong",money(result.cost)),node("p",reason));
+  function line(title, amount) {
+    const el = node("div",undefined,"total");
+    el.append(node("span",title),node("span",money(amount)));
+    options.append(el);
+  }
+  line("A · " + A + " only", result.a);
+  line("B · " + B + " only", result.b);
+  if (result.threshold) {
+    line("Both shops before travel",result.best);
+    line("Both shops with travel",result.best + result.trip);
+  }
+  for (const [letter, name] of [["A",A],["B",B]]) {
+    const key = letter.toLowerCase();
+    const rows = result.lines.filter(row => row.chosen[key]);
+    if (!rows.length) continue;
+    const group = node("div",undefined,"group");
+    const total = rows.reduce((sum,r) => sum + r.chosen[key]*r["price"+letter],0);
+    const heading = node("h3");
+    heading.append(node("span",letter + " · " + name),node("span",money(total)));
+    group.append(heading);
+    for (const row of rows) {
+      const packs = row.chosen[key], size = row["size"+letter], price = row["price"+letter];
+      const label = node("label"), tick = node("input");
+      tick.type = "checkbox";
+      const text = node("span", row.name);
+      const extra = row.chosen.extra && (letter === "B" || !row.chosen.b) ?
+        " · " + qty(row.chosen.extra,row.unit) + " extra overall" : "";
+      text.append(node("small",packs + " × " + qty(size,row.unit) + " @ " + money(price) + extra));
+      label.append(tick,text,node("span",money(packs * price)));
+      group.append(label);
+    }
+    groups.append(group);
+  }
+  if (split) groups.append(node("p","Includes an extra trip of " + money(result.trip) + " in the total.","help"));
+}
+
+function load(list, example = false) {
+  rowBox.replaceChildren();
+  for (const key of ["shopA","shopB","fee"]) byId(key).value = list[key];
+  list.items.forEach(createRow);
+  byId("sample").hidden = !example;
+  dirty = false;
+  notice("");
+  render();
+}
+
+function changed() {
+  dirty = true;
+  notice("");
+  render();
+}
+byId("rows").addEventListener("input",changed);
+for (const key of ["shopA","shopB","fee"]) byId(key).addEventListener("input",changed);
+byId("add").onclick = () => {
+  if (rowBox.children.length >= limit) return;
+  const field = createRow(blank()).querySelector("input");
+  changed();
+  field.focus();
+};
+
+function replaceWhenReady(list, example = false) {
+  const apply = () => {
+    load(list,example);
+    if (!example) rowBox.querySelector("input").focus();
+  };
+  if (!dirty) return apply();
+  byId("yes").onclick = () => { byId("replace").close(); apply(); };
+  byId("replace").showModal();
+}
+
+byId("reset").onclick = () => replaceWhenReady({shopA:"",shopB:"",fee:"0",items:[blank()]});
+byId("example").onclick = () => replaceWhenReady(sampleList,true);
+byId("about").onclick = () => byId("info").showModal();
+byId("licence").onclick = () => byId("terms").showModal();
+byId("trial").onclick = byId("licence").onclick;
+byId("jump").onclick = () => {
+  const summary = document.querySelector(".summary");
+  summary.focus();
+  summary.scrollIntoView({block:"start"});
+};
+for (const b of document.querySelectorAll(".close")) b.onclick = () => b.closest("dialog").close();
+byId("print").onclick = () => window.print();
+byId("save").onclick = () => {
+  const file = new Blob([JSON.stringify(data(),null,2)],{ type:"application/json" });
+  const url = URL.createObjectURL(file);
+  const a = node("a");
+  a.download = "buck-" + new Date().toLocaleDateString("sv-SE") + ".json";
+  a.href = url;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+  notice("Check Downloads for your saved prices and quantities. Open list reloads them.");
+};
+byId("open").onclick = () => byId("file").click();
+byId("file").onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value = "";
+  if (!file) return;
+  try {
+    if (file.size > 128 * 1024) throw Error();
+    const list = JSON.parse(await file.text());
+    const string = (v, max) => typeof v === "string" && v.length <= max &&
+      !/[\u0000-\u001F\u007F\u202A-\u202E\u2066-\u2069]/u.test(v);
+    if (list?.format !== "split-shop/1" || !string(list.shopA,24) || !string(list.shopB,24) ||
+        !string(list.fee,10) || !Array.isArray(list.items) || list.items.length < 1 ||
+        list.items.length > limit || !list.items.every(item =>
+          item && units.includes(item.unit) && Object.keys(captions).every(k =>
+            string(item[k], k === "name" ? 48 : 13)))) throw Error();
+    replaceWhenReady(list);
+  } catch {
+    notice("Couldn’t open that file. Choose a JSON list saved by Split Shop. Your current list is unchanged.");
+  }
+};
+load(sampleList,true);
+
+</script>
+</body>
+</html>

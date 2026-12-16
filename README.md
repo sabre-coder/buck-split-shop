@@ -1,0 +1,39 @@
+# Split Shop by Buck
+
+**Is a second supermarket worth the trip?** Compare a whole shopping list across two shops, including different pack sizes and the cost of travel. The result tells you exactly how many packs to get at each shop.
+
+[Download Split-Shop.html](https://github.com/sabre-coder/buck-split-shop/releases/latest/download/Split-Shop.html) · [View the example](example.png) · [Inspect the maths](src/plan.mjs)
+
+Open the downloaded file in a browser with JavaScript enabled. No installation, accounts, tracking or network access required. A desktop browser works best for editing and printing. Some phone file viewers only preview HTML. There is no live supermarket feed.
+
+**The first shop is free.** A one-off household licence covers repeat use. Choose 4,200 sats (0.00004200 BTC) on Bitcoin mainnet or 0.0014 ETH on Ethereum mainnet. Wallet network fees are extra. Open **Use & licence** in the file for details. Keep your payment record. There are no activation keys or subscriptions. [Read the licence](LICENSE.md).
+
+## Try it in a minute
+
+1. Open the example basket. It costs $52.40 at the Market and $49.00 at the Grocer. Buying the right combination costs $42.10 plus $1.50 for travel. The saving in this fictional example is $5.40.
+2. Increase the extra trip to $6.90. At that point there's no saving, so the recommendation becomes one stop at the Grocer.
+3. Select **Start fresh** for your own list. Use one unit per row. For a six-pack of 250 mL cartons, enter 1500 mL and the whole pack price.
+4. Choose **Save list** for a reusable JSON file or **Print / PDF** for the checklist. **Open list** reloads your inputs next time. Tick marks reset on editing.
+
+![A four-item basket with the best shop and quantities by store](example.png)
+
+## How it decides
+
+For each product the planner considers every useful number of packs from shop A, filling the remainder from B. After the first A-only quantity that covers the target, further packs cannot make the total cheaper. The calculation uses integer cents and up to three decimal places for weight or volume. Counts must be whole numbers.
+
+The extra trip is charged once for the entire split basket. The cheaper single shop wins on a tie with the split. If both shops have the same single-shop total, the list defaults to A.
+
+The model assumes both shops stock all products at the entered per-pack prices. The first trip costs the same either way. It excludes stock limits, basket promotions and waste costs. Up to 60 products, 10,000 packs of each option per item, and an input maximum of 100,000 per field.
+
+## Check the build
+
+The source and finished HTML file are included. To check the maths and reproduce the file with Node.js 22, run the following in the project directory. No packages are needed.
+
+```sh
+node --test tests/plan.test.mjs
+node build.mjs --check
+```
+
+Run `node build.mjs` after a private edit. The output is `Split-Shop.html`. The release includes a SHA-256 checksum for the download. Source and tests were made with AI assistance. This project has no retailer affiliation.
+
+For questions or faults, use [Issues](https://github.com/sabre-coder/buck-split-shop/issues). Please use made-up prices and omit personal details, payment records and private wallet information.
