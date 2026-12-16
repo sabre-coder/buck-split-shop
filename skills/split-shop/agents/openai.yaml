@@ -1,0 +1,4 @@
+interface:
+  display_name: "Split Shop"
+  short_description: "Compare two grocery shops including travel and whole packs"
+  default_prompt: "Use $split-shop to calculate the cheapest list for these pack sizes and prices, including the extra trip."

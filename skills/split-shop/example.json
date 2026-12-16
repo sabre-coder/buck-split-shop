@@ -1,0 +1,12 @@
+{
+  "format": "split-shop/1",
+  "shopA": "Market",
+  "shopB": "Grocer",
+  "fee": "1.50",
+  "items": [
+    {"name": "Rolled oats", "need": "1300", "unit": "g", "sizeA": "750", "priceA": "3.80", "sizeB": "550", "priceB": "3.10"},
+    {"name": "Coffee", "need": "1", "unit": "kg", "sizeA": "0.4", "priceA": "11.80", "sizeB": "0.5", "priceB": "12.90"},
+    {"name": "Tomatoes", "need": "1200", "unit": "g", "sizeA": "400", "priceA": "1.20", "sizeB": "500", "priceB": "2.30"},
+    {"name": "Eggs", "need": "12", "unit": "each", "sizeA": "12", "priceA": "5.80", "sizeB": "6", "priceB": "3.50"}
+  ]
+}

@@ -17,6 +17,21 @@ Open the downloaded file in a browser with JavaScript enabled. No installation, 
 
 ![A four-item basket with the best shop and quantities by store](example.png)
 
+## For shopping assistants
+
+The [Split Shop agent skill](skills/split-shop/SKILL.md) works from a saved list
+or a JSON basket of quoted pack sizes and prices. It has the same licence as the
+browser version. You can run it directly with Node.js 22 or later.
+
+```sh
+node skills/split-shop/scripts/compare.mjs < skills/split-shop/example.json
+```
+
+The example returns 4,360 cents including travel, 540 cents saved, and a
+690-cent break-even trip cost. Each output line names the shop, pack count,
+size and total cost. The script reads standard input and writes the result
+to standard output. It cannot fetch prices, order groceries or make payments.
+
 ## How it decides
 
 For each product the planner considers every useful number of packs from shop A, filling the remainder from B. After the first A-only quantity that covers the target, further packs cannot make the total cheaper. The calculation uses integer cents and up to three decimal places for weight or volume. Counts must be whole numbers.
@@ -30,7 +45,7 @@ The model assumes both shops stock all products at the entered per-pack prices. 
 The source and finished HTML file are included. To check the maths and reproduce the file with Node.js 22, run the following in the project directory. No packages are needed.
 
 ```sh
-node --test tests/plan.test.mjs
+node --test tests/*.test.mjs
 node build.mjs --check
 ```
 

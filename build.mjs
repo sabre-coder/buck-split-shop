@@ -13,9 +13,15 @@ for (const [slot, content] of [
   assert.equal(page.split(slot).length, 2);
   page = page.replace(slot, () => content);
 }
-const dest = fileURLToPath(new URL("Split-Shop.html",import.meta.url));
-if (process.argv.includes("--check")) {
-  assert.equal(readFileSync(dest,"utf8"),page,"Run node build.mjs to refresh Split-Shop.html");
-} else {
-  writeFileSync(dest,page);
+for (const [file,body] of [
+  ["Split-Shop.html",page],
+  ["skills/split-shop/scripts/plan.mjs",read("plan.mjs")],
+  ["skills/split-shop/LICENSE.md",readFileSync(new URL("LICENSE.md",import.meta.url),"utf8")],
+]) {
+  const dest = fileURLToPath(new URL(file,import.meta.url));
+  if (process.argv.includes("--check")) {
+    assert.equal(readFileSync(dest,"utf8"),body,"Run node build.mjs to refresh "+file);
+  } else {
+    writeFileSync(dest,body);
+  }
 }
