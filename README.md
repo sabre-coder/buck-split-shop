@@ -7,6 +7,7 @@
 Open the downloaded file in a browser with JavaScript enabled. No installation, accounts, tracking or network access required. A desktop browser works best for editing and printing. Some phone file viewers only preview HTML. There is no live supermarket feed.
 
 **The first shop is free.** A one-off household licence covers repeat use. Choose 4,200 sats (0.00004200 BTC) on Bitcoin mainnet or 0.0014 ETH on Ethereum mainnet. Wallet network fees are extra. Open **Use & licence** in the file for details. Keep your payment record. There are no activation keys or subscriptions. [Read the licence](LICENSE.md).
+[Scan a payment request](#licence-payment-requests).
 
 ## Try it in a minute
 
@@ -50,6 +51,38 @@ For each product the planner considers every useful number of packs from shop A,
 The extra trip is charged once for the entire split basket. The cheaper single shop wins on a tie with the split. If both shops have the same single-shop total, the list defaults to A.
 
 The model assumes both shops stock all products at the entered per-pack prices. The first trip costs the same either way. It excludes stock limits, basket promotions and waste costs. Up to 60 products, 10,000 packs of each option per item, and an input maximum of 100,000 per field.
+
+## Licence payment requests
+
+The first real trip and all example baskets are free. Only pay once for repeat household use. This covers the v1 app and the shopping skill.
+
+Choose **one** network. Compare the recipient, network and amount in your
+wallet with the [v1 household licence](https://github.com/sabre-coder/buck-split-shop/blob/v1.0.0/LICENSE.md) and the **Use & licence** panel in the download. Stop if anything differs.
+Cover network fees separately. Payments are irreversible. Keep your
+confirmed transaction ID private as proof of payment.
+
+<details>
+<summary>Bitcoin mainnet · 4,200 sats (0.00004200 BTC)</summary>
+
+![Bitcoin payment for repeat household use](payment/bitcoin.png)
+
+`bc1qgrl4xqvdu03hwacv02jtky4cp6yls0fq05mywx`
+
+[On-chain Bitcoin request](https://bips.dev/321/). No Lightning invoice.
+
+</details>
+
+<details>
+<summary>Ethereum mainnet · 0.0014 native ETH</summary>
+
+![Ethereum payment for repeat household use](payment/ethereum.png)
+
+`0xb67072a78A7a59B9cD2d50605595d1Da4332b65F`
+
+[Native transfer request](https://eips.ethereum.org/EIPS/eip-681). Chain 1.
+The amount is 1,400,000,000,000,000 wei. No token approval is needed.
+
+</details>
 
 ## Check the build
 
