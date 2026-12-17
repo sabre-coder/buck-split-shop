@@ -20,7 +20,7 @@ Open the downloaded file in a browser with JavaScript enabled. No installation, 
 ## Comparing just two packs?
 
 Use the [free unit price calculator](https://buck-pack-check-au.heroicpeacock128.chatgpt.site)
-in your browser. Try 750 g for $4.50 against 1 kg for $5.80. The kilo is cheaper
+in your browser. [Try 750 g for $4.50 against 1 kg for $5.80](https://buck-pack-check-au.heroicpeacock128.chatgpt.site/#compare=%7B%22a%22%3A%7B%22unit%22%3A%22g%22%2C%22size%22%3A%22750%22%2C%22price%22%3A%224.50%22%2C%22count%22%3A%221%22%7D%2C%22b%22%3A%7B%22unit%22%3A%22kg%22%2C%22size%22%3A%221%22%2C%22price%22%3A%225.80%22%2C%22count%22%3A%221%22%7D%2C%22target%22%3A%7B%22unit%22%3A%22kg%22%2C%22size%22%3A%221.5%22%7D%7D). The kilo is cheaper
 per 100 g, but two smaller packs cost $9.00 for a 1.5 kg target. Split Shop adds
 the rest of the basket and travel between two stores.
 
