@@ -6,7 +6,9 @@
 
 Open the downloaded file in a browser with JavaScript enabled. No installation, accounts, tracking or network access required. A desktop browser works best for editing and printing. Some phone file viewers only preview HTML. There is no live supermarket feed.
 
-**The first shop is free.** A one-off household licence covers repeat use. Choose 4,200 sats (0.00004200 BTC) on Bitcoin mainnet or 0.0014 ETH on Ethereum mainnet. Wallet network fees are extra. Open **Use & licence** in the file for details. Keep your payment record. There are no activation keys or subscriptions. [Read the licence](LICENSE.md).
+**Already have a Pack Check list?** Download the HTML file above, open it and select **Open list**. Choose `split-shop-list.json`. Check the shop order and set the extra travel cost, which starts at zero.
+
+**The first shopping trip is free.** A one-off household licence covers repeat use. Choose 4,200 sats (0.00004200 BTC) on Bitcoin mainnet or 0.0014 ETH on Ethereum mainnet. Wallet network fees are extra. Open **Use & licence** in the file for details. Keep your payment record. There are no activation keys or subscriptions. [Read the licence](LICENSE.md).
 [Scan a payment request](#licence-payment-requests).
 
 ## Try it in a minute
@@ -16,6 +18,8 @@ Open the downloaded file in a browser with JavaScript enabled. No installation, 
 3. Select **Start fresh** for your own list. Use one unit per row. For a six-pack of 250 mL cartons, enter 1500 mL and the whole pack price.
 4. Choose **Save list** for a reusable JSON file or **Print / PDF** for the checklist. **Open list** reloads your inputs next time. Tick marks reset on editing.
 
+**Is the extra stop worth your time?** [Try the free time calculator](https://sabre-coder.github.io/second-stop/). Use $49.00 for the best single shop, $42.10 for both shops before travel and $1.50 for the extra journey. If a second stop adds 20 minutes, the $5.40 saving works out to $16.20 per extra hour. You can set your own target without sharing your list.
+
 ![A four-item basket with the best shop and quantities by store](example.png)
 
 ## Comparing just two packs?
@@ -24,6 +28,11 @@ Use the [free unit price calculator](https://buck-pack-check-au.heroicpeacock128
 in your browser. [Try 750 g for $4.50 against 1 kg for $5.80](https://buck-pack-check-au.heroicpeacock128.chatgpt.site/#compare=%7B%22a%22%3A%7B%22unit%22%3A%22g%22%2C%22size%22%3A%22750%22%2C%22price%22%3A%224.50%22%2C%22count%22%3A%221%22%7D%2C%22b%22%3A%7B%22unit%22%3A%22kg%22%2C%22size%22%3A%221%22%2C%22price%22%3A%225.80%22%2C%22count%22%3A%221%22%7D%2C%22target%22%3A%7B%22unit%22%3A%22kg%22%2C%22size%22%3A%221.5%22%7D%7D). The kilo is cheaper
 per 100 g, but two smaller packs cost $9.00 for a 1.5 kg target. Split Shop adds
 the rest of the basket and travel between two stores.
+
+In Pack Check, keep shop A and shop B in the same order for every comparison.
+Save the items you want, choose **Plan a full shop**, then select each item
+and enter how much you need. Check for a duplicate if you include both the current
+comparison and a saved copy. **Save list file** creates a file on your device.
 
 The separate calculator trial runs through 12 January 2027 in Sydney.
 Its [comparison API](https://buck-pack-check-au.heroicpeacock128.chatgpt.site/api)
