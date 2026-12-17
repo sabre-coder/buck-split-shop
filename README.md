@@ -17,6 +17,17 @@ Open the downloaded file in a browser with JavaScript enabled. No installation, 
 
 ![A four-item basket with the best shop and quantities by store](example.png)
 
+## Comparing just two packs?
+
+Use the [free unit price calculator](https://buck-pack-check-au.heroicpeacock128.chatgpt.site)
+in your browser. Try 750 g for $4.50 against 1 kg for $5.80. The kilo is cheaper
+per 100 g, but two smaller packs cost $9.00 for a 1.5 kg target. Split Shop adds
+the rest of the basket and travel between two stores.
+
+The separate calculator trial runs through 12 January 2027 in Sydney.
+Its [comparison API](https://buck-pack-check-au.heroicpeacock128.chatgpt.site/api)
+accepts a single pair of packs. Split Shop works offline independently.
+
 ## For shopping assistants
 
 The [Split Shop agent skill](skills/split-shop/SKILL.md) works from a saved list
